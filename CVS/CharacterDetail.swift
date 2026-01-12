@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct CharachterDetail: View {
+struct CharacterDetail: View {
     @State private var orientation: UIDeviceOrientation = UIDevice.current.orientation
         let orientationChangedPublisher = NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)
             .makeConnectable()

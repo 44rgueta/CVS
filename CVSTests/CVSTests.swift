@@ -5,13 +5,34 @@
 //  Created by Argueta, Adan (CHICO-C) on 1/10/26.
 //
 
-import Testing
+import XCTest
 @testable import CVS
 
-struct CVSTests {
+@MainActor
+final class CharactersViewModelTests: XCTestCase {
+    var viewModel: CharactersViewModel!
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+    override func setUpWithError() throws {
+        viewModel = CharactersViewModel(networkService: NetworkService())
     }
 
+    override func tearDownWithError() throws {
+        viewModel = nil
+    }
+
+    func test_perforRemoveParamQuerycharactersWithCharactersNotAllowed()  {
+        
+        let searchTerm = "Morty&"
+        let cleanSearchTerm = viewModel.removeParamQuerycharacters(string: searchTerm)
+
+        XCTAssertNotEqual(searchTerm, cleanSearchTerm)
+    }
+    
+    func test_perforRemoveParamQuerycharactersWithCharactersAllowed()  {
+        
+        let searchTerm = "Rick"
+        let cleanSearchTerm = viewModel.removeParamQuerycharacters(string: searchTerm)
+
+        XCTAssertEqual(searchTerm, cleanSearchTerm)
+    }
 }
