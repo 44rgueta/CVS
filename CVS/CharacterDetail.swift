@@ -38,6 +38,9 @@ struct CharacterDetail: View {
                         if let type = character.type {
                             Text(type)
                         }
+                        if let created = character.created {
+                            Text(created, format: .dateTime)
+                        }
                     }
                 })
             } else {
@@ -60,6 +63,9 @@ struct CharacterDetail: View {
                         }
                         if let type = character.type {
                             Text(type)
+                        }
+                        if let created = character.created {
+                            Text(created, format: .dateTime)
                         }
                     }
                 }

@@ -18,7 +18,7 @@ struct Character: Codable, Hashable {
     let type :String?
     let origin :Origin?
     let image :String?
-    let created :String?
+    let created :Date?
 }
 
 struct Origin: Codable, Hashable {
